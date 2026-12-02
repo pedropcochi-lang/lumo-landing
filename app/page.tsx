@@ -18,8 +18,8 @@ const C = {
 
 // Checkout Kiwify — plano anual (já em produção)
 const KIWIFY = "https://pay.kiwify.com.br/XdNIOxH";
-// Checkout Kiwify — plano mensal (R$67/mês)
-const KIWIFY_MENSAL = "https://pay.kiwify.com.br/4j8cvDT";
+// Só existe plano anual. O checkout mensal (4j8cvDT) foi removido da página
+// em 01/12/2026 — o produto passou a ser vendido só no anual.
 
 const playfair: React.CSSProperties = { fontFamily: "'Playfair Display', serif" };
 
@@ -30,7 +30,7 @@ const TICKER_ITEMS = [
 ];
 
 const COMO_FUNCIONA = [
-  { n: "01", icon: "📲", title: "Baixe o app", desc: "Crie sua conta e comece o trial de 7 dias — sem burocracia." },
+  { n: "01", icon: "📲", title: "Baixe o app", desc: "Crie sua conta em minutos, direto pelo navegador ou instalado no celular." },
   { n: "02", icon: "🔗", title: "Conecte sua rotina", desc: "Adicione seus hábitos, metas e gastos em minutos." },
   { n: "03", icon: "✦", title: "Receba acompanhamento diário", desc: "ROTA, FLUXO e ALVO te ajudam a evoluir todo dia, com base nos seus dados reais." },
 ];
@@ -42,19 +42,16 @@ const ANTES_DEPOIS = [
 ];
 
 const FAQ = [
-  { q: "Como funciona o trial de 7 dias?", a: "Você cria sua conta e usa o Lumo completo (hábitos, metas, finanças e os 3 agentes de IA) por 7 dias, sem pagar nada. Só depois desse período a cobrança do plano escolhido começa a valer." },
-  { q: "Preciso colocar cartão de crédito para testar?", a: "O cadastro do meio de pagamento é feito no início pra garantir a continuidade do acesso após o trial, mas você não é cobrado nesses 7 dias — e pode cancelar antes que a cobrança aconteça." },
-  { q: "Posso cancelar quando quiser?", a: "Sim. Não tem fidelidade nem multa — você cancela direto pelo painel quando quiser, sem precisar justificar." },
-  { q: "O app funciona em Android e iOS?", a: "Sim, o Lumo funciona nos dois sistemas, além de também poder ser acessado pelo navegador." },
-  { q: "Preciso saber programar ou configurar algo manualmente?", a: "Não. O app é pronto pra usar — você só cria sua conta, adiciona seus hábitos/metas/gastos e já começa a receber o acompanhamento dos agentes." },
-  { q: "Como funciona o reembolso?", a: "Como você já testa tudo grátis por 7 dias antes de qualquer cobrança, não corre risco. Em caso de problema após a cobrança, é só falar com o suporte." },
+  { q: "O que está incluso no plano?", a: "Tudo. Hábitos, metas, finanças, tarefas, agenda, treinos, diário e os 3 agentes de IA — sem limite de uso e sem recurso bloqueado. O plano é anual e dá acesso completo o ano inteiro." },
+  { q: "Como recebo o acesso depois de comprar?", a: "Assim que o pagamento é aprovado, seu e-mail é liberado automaticamente. Você vai em lumoapp.site, clica em \"Já paguei — criar minha conta\" e cria sua senha." },
+  { q: "O app funciona em Android e iOS?", a: "Sim, o Lumo funciona nos dois sistemas, além de também poder ser acessado pelo navegador. Dá pra instalar na tela inicial do celular e usar como qualquer outro app." },
+  { q: "Preciso saber programar ou configurar algo manualmente?", a: "Não. O app é pronto pra usar — você só cria sua conta, adiciona seus hábitos, metas e gastos, e já começa a receber o acompanhamento dos agentes." },
+  { q: "Os agentes de IA são só um chatbot genérico?", a: "Não. Eles leem os seus dados reais antes de responder — seus hábitos, seus gastos, o progresso das suas metas — e guardam o histórico das conversas. A resposta é sobre a sua situação, não um conselho genérico." },
+  { q: "E se eu não me adaptar?", a: "Você tem até 7 dias após a compra para pedir reembolso, direto com o suporte. Sem burocracia." },
 ];
 
 export default function Home() {
-  const [ciclo, setCiclo] = useState<"mensal" | "anual">("anual");
   const [faqAberta, setFaqAberta] = useState<number | null>(null);
-
-  const linkPlanoAtivo = ciclo === "anual" ? KIWIFY : KIWIFY_MENSAL;
 
   return (
     <main style={{ backgroundColor: C.bg, color: C.cream, fontFamily: "'Inter', sans-serif" }}>
@@ -169,7 +166,7 @@ export default function Home() {
           borderRadius: 999, padding: "8px 18px", marginBottom: 24,
         }}>
           <span style={{ color: C.greenAccent, fontSize: 13 }}>✓</span>
-          <span style={{ fontSize: 13, color: C.cream, fontWeight: 600 }}>7 dias grátis para testar</span>
+          <span style={{ fontSize: 13, color: C.cream, fontWeight: 600 }}>Acesso completo · 3 agentes de IA</span>
         </div>
 
         <a href={KIWIFY} target="_blank" rel="noopener noreferrer" style={{
@@ -177,9 +174,9 @@ export default function Home() {
           borderRadius: 999, fontSize: 18, fontWeight: 700, textDecoration: "none",
           display: "inline-block", marginBottom: 16,
         }}>
-          Testar grátis por 7 dias →
+          Quero começar agora →
         </a>
-        <p style={{ fontSize: 13, color: C.muted }}>7 dias grátis, depois cobrança automática · Cancele quando quiser</p>
+        <p style={{ fontSize: 13, color: C.muted }}>Acesso imediato após a compra · R$ 297 por ano</p>
       </section>
 
       {/* ── TICKER ── */}
@@ -432,68 +429,25 @@ export default function Home() {
           <h2 style={{ ...playfair, fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, marginBottom: 16 }}>
             Menos que um café por dia
           </h2>
-          <p style={{ color: C.secondary, fontSize: 18, lineHeight: 1.7, marginBottom: 16 }}>
-            7 dias grátis antes da primeira cobrança — nos dois planos.
+          <p style={{ color: C.secondary, fontSize: 18, lineHeight: 1.7, marginBottom: 40 }}>
+            Um plano, tudo liberado. Sem upsell, sem recurso bloqueado.
           </p>
-
-          {/* Toggle Mensal / Anual */}
-          <div style={{
-            display: "inline-flex", backgroundColor: C.card, borderRadius: 999,
-            padding: 4, border: `1px solid ${C.border}`, marginBottom: 40,
-          }}>
-            <button
-              onClick={() => setCiclo("mensal")}
-              style={{
-                padding: "10px 22px", borderRadius: 999, border: "none", cursor: "pointer",
-                fontSize: 14, fontWeight: 600,
-                backgroundColor: ciclo === "mensal" ? C.gold : "transparent",
-                color: ciclo === "mensal" ? C.bg : C.secondary,
-              }}
-            >
-              Mensal
-            </button>
-            <button
-              onClick={() => setCiclo("anual")}
-              style={{
-                padding: "10px 22px", borderRadius: 999, border: "none", cursor: "pointer",
-                fontSize: 14, fontWeight: 600,
-                backgroundColor: ciclo === "anual" ? C.gold : "transparent",
-                color: ciclo === "anual" ? C.bg : C.secondary,
-              }}
-            >
-              Anual · economize 63%
-            </button>
-          </div>
 
           <div style={{ maxWidth: 360, margin: "0 auto 40px" }}>
             <div style={{
               backgroundColor: C.greenDark, borderRadius: 20, padding: 32,
               border: `1px solid ${C.greenAccent}`, textAlign: "center", position: "relative",
             }}>
-              {ciclo === "anual" && (
-                <div style={{
-                  position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)",
-                  backgroundColor: C.gold, color: C.bg, fontSize: 11, fontWeight: 700,
-                  padding: "4px 14px", borderRadius: 999, letterSpacing: 1, whiteSpace: "nowrap",
-                }}>MELHOR OPÇÃO</div>
-              )}
-              <p style={{ color: C.greenAccent, fontSize: 13, fontWeight: 600, letterSpacing: 1, marginBottom: 16 }}>
-                {ciclo === "anual" ? "ANUAL" : "MENSAL"}
-              </p>
-              {ciclo === "anual" ? (
-                <>
-                  <p style={{ fontSize: 40, fontWeight: 700, color: C.cream, marginBottom: 4 }}>R$ 297<span style={{ fontSize: 20 }}>,00</span></p>
-                  <p style={{ color: C.muted, fontSize: 13, marginBottom: 10 }}>cobrado uma vez por ano</p>
-                  <p style={{ color: C.gold, fontSize: 14, fontWeight: 600, marginBottom: 4 }}>equivalente a R$ 24,75/mês</p>
-                  <p style={{ color: C.greenAccent, fontSize: 13, fontWeight: 600, marginBottom: 24 }}>economize R$ 507 vs. o mensal</p>
-                </>
-              ) : (
-                <>
-                  <p style={{ fontSize: 40, fontWeight: 700, color: C.cream, marginBottom: 4 }}>R$ 67<span style={{ fontSize: 20 }}>,00</span></p>
-                  <p style={{ color: C.muted, fontSize: 13, marginBottom: 24 }}>cobrado todo mês · cancele quando quiser</p>
-                </>
-              )}
-              <a href={linkPlanoAtivo} target="_blank" rel="noopener noreferrer" style={{
+              <div style={{
+                position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)",
+                backgroundColor: C.gold, color: C.bg, fontSize: 11, fontWeight: 700,
+                padding: "4px 14px", borderRadius: 999, letterSpacing: 1, whiteSpace: "nowrap",
+              }}>ACESSO COMPLETO</div>
+              <p style={{ color: C.greenAccent, fontSize: 13, fontWeight: 600, letterSpacing: 1, marginBottom: 16 }}>ANUAL</p>
+              <p style={{ fontSize: 40, fontWeight: 700, color: C.cream, marginBottom: 4 }}>R$ 297<span style={{ fontSize: 20 }}>,00</span></p>
+              <p style={{ color: C.muted, fontSize: 13, marginBottom: 10 }}>cobrado uma vez por ano</p>
+              <p style={{ color: C.gold, fontSize: 14, fontWeight: 600, marginBottom: 24 }}>equivalente a R$ 24,75/mês</p>
+              <a href={KIWIFY} target="_blank" rel="noopener noreferrer" style={{
                 display: "block", backgroundColor: C.gold, color: C.bg,
                 padding: "14px", borderRadius: 999, fontSize: 14, fontWeight: 700,
                 textDecoration: "none",
@@ -512,9 +466,9 @@ export default function Home() {
             backgroundColor: C.card, border: `1px solid ${C.goldBorder}`, borderRadius: 20,
           }}>
             <span style={{ fontSize: 32 }}>🛡️</span>
-            <p style={{ ...playfair, fontSize: 20, fontWeight: 700, color: C.cream }}>Risco zero pra você</p>
+            <p style={{ ...playfair, fontSize: 20, fontWeight: 700, color: C.cream }}>Decisão sem risco</p>
             <p style={{ color: C.secondary, fontSize: 14, lineHeight: 1.7 }}>
-              7 dias grátis pra testar tudo antes de decidir. Sem burocracia, sem perguntas — se não for pra você, é só cancelar.
+              Entre, use tudo e veja se faz sentido pra você. Se não fizer, é só pedir o reembolso em até 7 dias — direto com o suporte, sem burocracia.
             </p>
           </div>
         </div>
@@ -567,7 +521,7 @@ export default function Home() {
             <em style={{ color: C.gold, fontStyle: "italic" }}>agora</em>
           </h2>
           <p style={{ color: C.secondary, fontSize: 18, lineHeight: 1.7, marginBottom: 32 }}>
-            7 dias grátis. Comece a construir sua rotina hoje.
+            Acesso imediato. Comece a construir sua rotina hoje.
           </p>
           <a href={KIWIFY} target="_blank" rel="noopener noreferrer" style={{
             display: "inline-block", backgroundColor: C.gold, color: C.bg,
@@ -576,7 +530,7 @@ export default function Home() {
           }}>
             Começar minha jornada agora →
           </a>
-          <p style={{ color: C.muted, fontSize: 13 }}>7 dias grátis, depois cobrança automática · Cancele quando quiser</p>
+          <p style={{ color: C.muted, fontSize: 13 }}>R$ 297 por ano · Reembolso garantido em até 7 dias</p>
         </div>
       </section>
 
